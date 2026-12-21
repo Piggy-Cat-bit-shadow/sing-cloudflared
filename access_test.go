@@ -83,7 +83,6 @@ func TestAccessTokenAudienceAllowed(t *testing.T) {
 }
 
 func TestRoundTripHTTPAccessDenied(t *testing.T) {
-	t.Parallel()
 	originalFactory := newAccessValidator
 	defer func() {
 		newAccessValidator = originalFactory
@@ -118,7 +117,6 @@ func TestRoundTripHTTPAccessDenied(t *testing.T) {
 }
 
 func TestHandleHTTPServiceStatusAccessDenied(t *testing.T) {
-	t.Parallel()
 	originalFactory := newAccessValidator
 	defer func() {
 		newAccessValidator = originalFactory
@@ -153,7 +151,6 @@ func TestHandleHTTPServiceStatusAccessDenied(t *testing.T) {
 }
 
 func TestHandleHTTPServiceStreamAccessDenied(t *testing.T) {
-	t.Parallel()
 	originalFactory := newAccessValidator
 	defer func() {
 		newAccessValidator = originalFactory

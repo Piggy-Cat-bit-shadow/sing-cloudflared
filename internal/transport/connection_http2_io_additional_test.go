@@ -60,6 +60,7 @@ func TestHTTP2StreamAndDataStreamHelpers(t *testing.T) {
 	dataReader := &trackingReadCloser{reader: bytes.NewBufferString("data")}
 	dataWriter := &captureHTTP2Writer{}
 	dataStream := &HTTP2DataStream{
+		cancel:  func() {},
 		reader:  dataReader,
 		writer:  dataWriter,
 		flusher: dataWriter,

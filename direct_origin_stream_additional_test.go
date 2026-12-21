@@ -27,8 +27,6 @@ func unixSocketPathForTest(t *testing.T) string {
 }
 
 func TestHandleHTTPServiceDirectOriginUnix(t *testing.T) {
-	t.Parallel()
-
 	originalProxy := proxyFromEnvironment
 	proxyFromEnvironment = func(request *http.Request) (*url.URL, error) {
 		return nil, nil

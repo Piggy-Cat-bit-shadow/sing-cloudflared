@@ -275,7 +275,11 @@ func (q *QUICConnection) handleStream(ctx context.Context, stream QuicStreamHand
 		streamCtx, cancel := context.WithCancel(ctx)
 		defer cancel()
 		defer context.AfterFunc(stream.Context(), cancel)()
-		handler.HandleDataStream(streamCtx, &nopCloserReadWriter{ReadWriteCloser: rwc}, request, q.connIndex)
+		var dataStream io.ReadWriteCloser = rwc
+		if request.Type == protocol.ConnectionTypeHTTP {
+			dataStream = &nopCloserReadWriter{ReadWriteCloser: rwc}
+		}
+		handler.HandleDataStream(streamCtx, dataStream, request, q.connIndex)
 
 	case protocol.StreamTypeRPC:
 		handler.HandleRPCStreamWithSender(ctx, rwc, q.connIndex, q)
@@ -397,6 +401,10 @@ func (s *streamReadWriteCloser) Write(p []byte) (int, error) {
 	s.writeAccess.Lock()
 	defer s.writeAccess.Unlock()
 	return s.stream.Write(p)
+}
+
+func (s *streamReadWriteCloser) NotifyClose(callback func()) {
+	context.AfterFunc(s.stream.Context(), callback)
 }
 
 func (s *streamReadWriteCloser) Close() error {

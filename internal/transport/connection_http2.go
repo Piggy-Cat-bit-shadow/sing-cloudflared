@@ -293,7 +293,11 @@ func (c *HTTP2Connection) handleH2DataStream(ctx context.Context, r *http.Reques
 	}
 
 	flushState := &HTTP2FlushState{shouldFlush: connectionType != protocol.ConnectionTypeHTTP}
+	streamCtx, cancel := context.WithCancel(ctx)
+	defer cancel()
 	stream := &HTTP2DataStream{
+		ctx:     streamCtx,
+		cancel:  cancel,
 		reader:  r.Body,
 		writer:  w,
 		flusher: flusher,
@@ -452,6 +456,8 @@ func (w *HTTP2FlushWriter) CloseWrapper() error {
 }
 
 type HTTP2DataStream struct {
+	ctx     context.Context
+	cancel  context.CancelFunc
 	reader  io.ReadCloser
 	writer  http.ResponseWriter
 	flusher http.Flusher
@@ -471,7 +477,12 @@ func (s *HTTP2DataStream) Write(p []byte) (n int, err error) {
 	return n, err
 }
 
+func (s *HTTP2DataStream) NotifyClose(callback func()) {
+	context.AfterFunc(s.ctx, callback)
+}
+
 func (s *HTTP2DataStream) Close() error {
+	s.cancel()
 	return s.reader.Close()
 }
 
