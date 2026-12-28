@@ -13,6 +13,7 @@ import (
 	"github.com/sagernet/sing-cloudflared/internal/control"
 	"github.com/sagernet/sing-cloudflared/internal/discovery"
 	"github.com/sagernet/sing-cloudflared/internal/protocol"
+	congestion_meta2 "github.com/sagernet/sing-quic/congestion_meta2"
 	"github.com/sagernet/sing/common/bufio"
 	E "github.com/sagernet/sing/common/exceptions"
 	"github.com/sagernet/sing/common/logger"
@@ -32,7 +33,12 @@ const (
 )
 
 var DialQUIC = func(ctx context.Context, packetConn net.PacketConn, addr net.Addr, tlsConfig *tls.Config, quicConfig *quic.Config) (*quic.Conn, error) {
-	return quic.Dial(ctx, packetConn, addr, tlsConfig, quicConfig)
+	conn, err := quic.Dial(ctx, packetConn, addr, tlsConfig, quicConfig)
+	if err != nil {
+		return nil, err
+	}
+	conn.SetCongestionControl(congestion_meta2.NewBbrSenderWithProfile(conn.InitialPacketSize(), congestion_meta2.ProfileStandard))
+	return conn, nil
 }
 
 func QuicInitialPacketSize(ipVersion int) uint16 {
