@@ -597,6 +597,10 @@ func newStreamConn(stream io.ReadWriteCloser) *streamConn {
 	return &streamConn{ReadWriteCloser: stream}
 }
 
+func (c *streamConn) Upstream() any {
+	return c.ReadWriteCloser
+}
+
 func (c *streamConn) LocalAddr() net.Addr {
 	type localAddr interface{ LocalAddr() net.Addr }
 	if conn, ok := c.ReadWriteCloser.(localAddr); ok {
