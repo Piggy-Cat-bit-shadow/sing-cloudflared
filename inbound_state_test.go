@@ -160,7 +160,6 @@ func TestNotifyConnectedSignalsOnlyOncePerConnection(t *testing.T) {
 }
 
 func TestSafeServeConnectionRecoversPanic(t *testing.T) {
-	t.Parallel()
 	restoreConnectionHooks(t)
 
 	serviceInstance := newLimitedService(t, 0)
@@ -181,7 +180,6 @@ func TestSafeServeConnectionRecoversPanic(t *testing.T) {
 }
 
 func TestSuperviseConnectionStopsOnPermanentRegistrationError(t *testing.T) {
-	t.Parallel()
 	restoreConnectionHooks(t)
 
 	serviceInstance := newLimitedService(t, 0)
@@ -221,7 +219,6 @@ func TestSuperviseConnectionStopsOnPermanentRegistrationError(t *testing.T) {
 }
 
 func TestSuperviseConnectionCancelsServiceOnNonRemoteManagedError(t *testing.T) {
-	t.Parallel()
 	restoreConnectionHooks(t)
 
 	serviceInstance := newLimitedService(t, 0)
@@ -256,7 +253,6 @@ func TestSuperviseConnectionCancelsServiceOnNonRemoteManagedError(t *testing.T) 
 }
 
 func TestSuperviseConnectionUsesRetryableDelayAndRotatesEdges(t *testing.T) {
-	t.Parallel()
 	restoreConnectionHooks(t)
 
 	serviceInstance := newLimitedService(t, 0)

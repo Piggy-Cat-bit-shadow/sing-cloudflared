@@ -78,7 +78,6 @@ func TestOriginTLSServerName(t *testing.T) {
 }
 
 func TestNewOriginTLSConfigErrorsOnMissingCAPool(t *testing.T) {
-	t.Parallel()
 	originalBaseLoader := loadOriginCABasePool
 	loadOriginCABasePool = func() (*x509.CertPool, error) {
 		return x509.NewCertPool(), nil
@@ -96,7 +95,6 @@ func TestNewOriginTLSConfigErrorsOnMissingCAPool(t *testing.T) {
 }
 
 func TestOriginTransportUsesProxyFromEnvironmentOnly(t *testing.T) {
-	t.Parallel()
 	originalProxyFromEnvironment := proxyFromEnvironment
 	proxyFromEnvironment = func(request *http.Request) (*url.URL, error) {
 		return url.Parse("http://proxy.example.com:8080")
@@ -156,7 +154,6 @@ func TestNewDirectOriginTransportNoHappyEyeballs(t *testing.T) {
 }
 
 func TestNewRouterOriginTransportPropagatesTLSConfigError(t *testing.T) {
-	t.Parallel()
 	originalBaseLoader := loadOriginCABasePool
 	loadOriginCABasePool = func() (*x509.CertPool, error) {
 		return x509.NewCertPool(), nil
